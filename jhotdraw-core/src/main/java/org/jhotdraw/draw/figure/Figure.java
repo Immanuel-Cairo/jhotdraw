@@ -252,8 +252,22 @@ public interface Figure extends AttributeProvider, Cloneable, Serializable {
    * @param tx The transformation.
    * @see #getTransformRestoreData
    * @see #restoreTransformTo
+   * @see #transformAndNotify
    */
   public void transform(AffineTransform tx);
+
+  /**
+   * Transforms the figure and fires the change events: calls {@link #willChange()}, {@link
+   * #transform(AffineTransform)} and {@link #changed()}, in that order. Use this instead of
+   * spelling out the three calls, so they can never get out of balance.
+   *
+   * @param tx The transformation.
+   */
+  default void transformAndNotify(AffineTransform tx) {
+    willChange();
+    transform(tx);
+    changed();
+  }
 
   /**
    * Returns true, if the user may select this figure. If this operation returns false, Tool's
