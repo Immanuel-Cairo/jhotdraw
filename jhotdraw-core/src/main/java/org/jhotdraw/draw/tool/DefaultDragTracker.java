@@ -175,9 +175,7 @@ public class DefaultDragTracker extends AbstractTool implements DragTracker {
         AffineTransform tx = new AffineTransform();
         tx.translate(constrainedRect.x - previousOrigin.x, constrainedRect.y - previousOrigin.y);
         for (Figure f : transformedFigures) {
-          f.willChange();
-          f.transform(tx);
-          f.changed();
+          f.transformAndNotify(tx);
         }
       }
       previousPoint = currentPoint;
@@ -204,9 +202,7 @@ public class DefaultDragTracker extends AbstractTool implements DragTracker {
           AffineTransform tx = new AffineTransform();
           tx.translate(anchorOrigin.x - previousOrigin.x, anchorOrigin.y - previousOrigin.y);
           for (Figure f : transformedFigures) {
-            f.willChange();
-            f.transform(tx);
-            f.changed();
+            f.transformAndNotify(tx);
           }
           Rectangle r = new Rectangle(anchor.x, anchor.y, 0, 0);
           r.add(evt.getX(), evt.getY());
