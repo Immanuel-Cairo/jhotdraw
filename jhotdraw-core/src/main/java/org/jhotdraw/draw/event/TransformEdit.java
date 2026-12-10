@@ -81,9 +81,7 @@ public class TransformEdit extends AbstractUndoableEdit {
   public void redo() throws CannotRedoException {
     super.redo();
     for (Figure f : figures) {
-      f.willChange();
-      f.transform(tx);
-      f.changed();
+      f.transformAndNotify(tx);
     }
   }
 
@@ -93,9 +91,7 @@ public class TransformEdit extends AbstractUndoableEdit {
     try {
       AffineTransform inverse = tx.createInverse();
       for (Figure f : figures) {
-        f.willChange();
-        f.transform(inverse);
-        f.changed();
+        f.transformAndNotify(inverse);
       }
     } catch (NoninvertibleTransformException e) {
       e.printStackTrace();
