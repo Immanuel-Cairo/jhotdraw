@@ -83,9 +83,7 @@ public class MoveHandle extends LocatorHandle {
           : view.getConstrainer().constrainPoint(view.viewToDrawing(lead));
       AffineTransform tx = new AffineTransform();
       tx.translate(newPoint.x - oldPoint.x, newPoint.y - oldPoint.y);
-      f.willChange();
-      f.transform(tx);
-      f.changed();
+      f.transformAndNotify(tx);
       oldPoint = newPoint;
     }
   }
@@ -122,9 +120,7 @@ public class MoveHandle extends LocatorHandle {
           evt.consume();
           break;
       }
-      f.willChange();
-      f.transform(tx);
-      f.changed();
+      f.transformAndNotify(tx);
       fireUndoableEditHappened(new TransformEdit(f, tx));
     }
   }
